@@ -971,6 +971,8 @@ summary:hover,
 }
 .downloads {
   gap: 16px;
+  white-space: nowrap;
+  flex-wrap: wrap;
 }
 .downloads a {
   text-decoration: underline;
