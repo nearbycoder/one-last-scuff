@@ -1834,3 +1834,32 @@ body[data-still='true'] * {
     text-align: right;
   }
 }
+.titlebar .coffee {
+  margin-left: auto;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .titlebar a {
+    font-size: 14px;
+    padding: 9px;
+  }
+  .titlebar .coffee {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 6px);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .titlebar .coffee {
+    position: fixed;
+    right: calc(10px + var(--safe-r));
+    bottom: calc(8px + var(--safe-b));
+    margin: 0;
+    font-size: 14px;
+    gap: 5px;
+    padding: 8px 12px;
+  }
+}

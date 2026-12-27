@@ -1090,6 +1090,14 @@ summary:hover,
 #retake:hover {
   background: var(--sea);
 }
+footer nav {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+footer .coffee {
+  min-height: 40px;
+  white-space: nowrap;
+}
 @media (min-width: 2190px) {
   .scene {
     mask: linear-gradient(90deg, transparent, #000 16%, #000 80%, transparent);
