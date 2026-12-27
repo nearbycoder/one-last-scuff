@@ -126,8 +126,16 @@ async function checkSite() {
   await page.keyboard.press('Enter')
   await page.locator('#booth-window[open]').waitFor(wait)
   const poses = new Set()
+  const prints = []
   for (let j = 0; j < 4; j++) {
-    await page.locator('.output img').evaluate((n) => n.decode())
+    const strip = page.locator('#strip')
+    assert.equal(await strip.getAttribute('data-pose'), String(j))
+    const print = await strip.screenshot()
+    assert.ok(
+      prints.every((other) => !other.equals(print)),
+      'a retake must produce a different image'
+    )
+    prints.push(print)
     poses.add(await page.locator('.output small').innerText())
     await page.locator('#retake').click()
   }

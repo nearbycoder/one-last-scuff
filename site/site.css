@@ -1024,13 +1024,14 @@ summary:hover,
   gap: 10px;
   overflow: hidden;
 }
-.output img {
+#strip {
   width: 100%;
+  height: auto;
   max-height: 62svh;
   filter: drop-shadow(2px 6px 7px #481c1863);
   transform: rotate(-6deg);
 }
-[open] .output img {
+[open] #strip {
   animation: eject 0.66s cubic-bezier(0.15, 0.87, 0.3, 1.17);
 }
 @keyframes eject {
@@ -1671,7 +1672,7 @@ h2 {
     display: none;
   }
   .disc,
-  .output img,
+  #strip,
   .output strong {
     animation: none !important;
   }
@@ -1777,4 +1778,20 @@ h2 {
   #theater .bar button {
     width: 36px;
   }
+}
+
+#strip[data-pose='1'] .photos .guest {
+  transform: translate(-9px, -5px) rotate(-9deg);
+  transform-origin: 100px 70px;
+}
+#strip[data-pose='2'] .photos .guest {
+  transform: translate(12px, 0) rotate(10deg);
+  transform-origin: 100px 80px;
+}
+#strip[data-pose='3'] .photos .guest {
+  transform: scale(-1, 1) translate(-194px, -4px);
+}
+#strip[data-pose='2'] .photos .shades,
+#strip[data-pose='1'] .photos .shades {
+  opacity: 1;
 }

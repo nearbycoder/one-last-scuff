@@ -107,6 +107,6 @@ The die-cut staff portrait used by the controls section and film poster.
 
 ## Hand-drawn and procedural elements
 
-The winged M, record, controls, photo booth guest and aperture glints are drawn in SVG or CSS. The giraffe in [the rejected strip](../site/assets/booth.svg) keeps trying new poses. Its ears are just outside the viewfinder in each frame.
+The winged M, record, controls, photo booth guest and aperture glints are drawn in SVG or CSS. The giraffe in [the photo booth](../site/index.html) keeps trying new poses. Its ears are just outside the viewfinder in each frame.
 
 The [camera and title code](../trailer/graphics.mjs) uses the same assets for the cover, social card, poster and intertitles. The footage itself comes from browser captures. See [the film notes](../trailer/README.md).
