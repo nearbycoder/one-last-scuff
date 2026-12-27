@@ -124,6 +124,9 @@ async function actualInput() {
   await page.keyboard.press('Escape')
   const tally = await page.locator('#tally').textContent()
   assert.equal(await state(page), 'pause')
+  // The pause title requests the slab font for the first time. Let it
+  // finish before deliberately navigating away in the save/reload test.
+  await page.evaluate(() => document.fonts.ready)
   await page.reload()
   await start(page)
   await page.getByText('Resume shift').click()

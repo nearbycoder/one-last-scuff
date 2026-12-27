@@ -230,16 +230,30 @@ async function otherOrigin() {
       body: `
     <video crossorigin="anonymous" controls playsinline preload="none" src="${base}media/one-last-scuff-web.mp4">
     <track kind="captions" srclang="en" default src="${base}media/one-last-scuff.vtt">
-    </video><button onclick="document.querySelector('video').play()">Play</button>`,
+    </video><button id="watch" onclick="document.querySelector('video').play()">Play</button>
+    <audio crossorigin="anonymous" preload="none" src="${base}assets/sound/june/brakes.mp3"></audio>
+    <button id="listen" onclick="document.querySelector('audio').play()">Listen to June</button>`,
     })
   )
   await page.goto(url, { waitUntil: 'domcontentloaded' })
   await page.locator('video').evaluate((v) => (v.textTracks[0].mode = 'showing'))
-  await page.locator('button').click()
+  await page.locator('#watch').click()
   await verifyVideo(page, 'video')
+  await page.locator('#listen').click()
+  await page.waitForFunction(
+    () => {
+      const line = document.querySelector('audio')
+      if (line.error) throw Error('Could not play the voice sample')
+      return line.ended
+    },
+    undefined,
+    wait
+  )
+  const duration = await page.locator('audio').evaluate((line) => line.duration)
+  assert.ok(duration > 2 && duration < 2.6)
   assert.deepEqual(issues, [])
   await page.close()
-  console.log('PASS', name, 'external-origin MP4 and WebVTT playback and seek')
+  console.log('PASS', name, 'external-origin MP4 and WebVTT playback and seek, full June voice sample')
 }
 try {
   await checkSite()

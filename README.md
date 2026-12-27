@@ -96,6 +96,8 @@ The [offline route finder](scripts/route.mjs) can search for new solutions. For 
 
 ## Sharing
 
+[Press materials](PRESS.md) include the trailer, stills, cover and a short voice clip. [Releases](https://github.com/nearbycoder/one-last-scuff/releases/latest) include a ready-to-host site ZIP. Serve its extracted `one-last-scuff` directory as described above. To reproduce the release archives from a committed checkout, run `npm run dist`. The files and their SHA-256 checksums go into `work/dist/`.
+
 Code is [MIT licensed](LICENSE). Original assets are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent the publisher holds the rights. [ASSETS.md](ASSETS.md) lists the original ImageGen illustrations, Sound recordings, credits, attribution and separate third-party licenses.
 
 _For the people who stay to fold the chairs._

@@ -123,15 +123,16 @@ if (process.argv.includes('--live')) {
       assert.ok(res.ok, url + ' HTTP ' + res.status)
       if ([stream, video, caption, preview].includes(file)) checkCors(res)
       const types = {
-        'play/scuff.wasm': 'application/wasm',
-        [video]: 'video/mp4',
-        [stream]: 'video/mp4',
-        [caption]: 'text/vtt',
-        [preview]: 'audio/mpeg',
+        'play/scuff.wasm': ['application/wasm'],
+        [video]: ['video/mp4'],
+        [stream]: ['video/mp4'],
+        [caption]: ['text/vtt'],
+        // Pages serves MP3 as audio/mp3. Other static hosts use audio/mpeg.
+        [preview]: ['audio/mp3', 'audio/mpeg'],
       }
       if (types[file])
         assert.ok(
-          res.headers.get('content-type')?.startsWith(types[file]),
+          types[file].includes(res.headers.get('content-type')?.split(';')[0].trim().toLowerCase()),
           file + ' MIME type ' + res.headers.get('content-type')
         )
       const buf = Buffer.from(await res.arrayBuffer())
