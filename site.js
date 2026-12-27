@@ -245,7 +245,7 @@ for (const control of all('[data-device]'))
 if (matchMedia('(pointer:coarse)').matches) selectDevice('touch')
 
 const booth = $('#booth-window')
-const strip = $('.output img')
+const strip = $('#strip')
 const remarks = [
   'At least the bow tie made it.',
   'The stool is already on its lowest setting.',
@@ -259,7 +259,7 @@ $('#booth-button').addEventListener('click', () => {
 })
 $('#retake').addEventListener('click', () => {
   pose = (pose + 1) % remarks.length
-  strip.src = 'assets/booth.svg' + (pose ? '#pose' + pose : '')
+  strip.dataset.pose = String(pose)
   $('.output small').textContent = remarks[pose]
   if (!motion.matches) {
     for (const node of [strip, $('.output strong')])
