@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#071e25" />
+    <meta
+      name="description"
+      content="Credits, music and licenses for One Last Scuff, a game by nearbycoder."
+    />
+    <title>Tonight’s program · One Last Scuff</title>
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link href="../assets/base.css" rel="stylesheet" />
+    <link href="../site.css" rel="stylesheet" />
+    <style>
+      body {
+        background: #071e25 url(../assets/grain.svg);
+        padding: clamp(16px, 3.5vw, 65px) max(14px, env(safe-area-inset-left), env(safe-area-inset-right));
+      }
+      main {
+        max-width: 870px;
+        margin: auto;
+        padding: clamp(27px, 6vw, 65px) clamp(22px, 6vw, 72px);
+        outline: 3px double #a53017;
+        outline-offset: -10px;
+      }
+      main a {
+        color: #912c18;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      nav {
+        max-width: 870px;
+        margin: 0 auto 18px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 15px;
+      }
+      nav a {
+        font-size: 19px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 2em;
+      }
+      header img {
+        width: 31%;
+        height: auto;
+        transform: rotate(-4deg);
+      }
+      h1 {
+        font: clamp(29px, 6.6vw, 62px)/1 var(--slab);
+        letter-spacing: -0.04em;
+      }
+      h2 {
+        font: clamp(24px, 4.5vw, 41px) var(--cond);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #8b341c;
+        border-top: 2px solid #7f452c80;
+        padding-top: 0.66em;
+        margin: 0.92em 0 0.24em;
+      }
+      .eyebrow {
+        font-size: clamp(13px, 2.4vw, 19px);
+        margin-bottom: 0.6em;
+      }
+      p,
+      li {
+        font: 500 clamp(16px, 2vw, 19px)/1.5 var(--body);
+      }
+      p + p {
+        margin-top: 0.72em;
+      }
+      ul {
+        list-style-type: square;
+        margin: 8px 0;
+        padding-left: 1.2em;
+      }
+      li {
+        margin-top: 0.5em;
+      }
+      .signature {
+        margin: 1.3em 0 0.1em;
+        font: clamp(21px, 3.8vw, 39px) var(--script);
+        transform: rotate(-3deg);
+        text-align: right;
+        color: #113d3b;
+      }
+      @media (max-width: 420px) {
+        .eyebrow {
+          letter-spacing: 0.03em;
+        }
+        nav a {
+          font-size: 16px;
+        }
+        header img {
+          width: 29%;
+        }
+        h1 {
+          font-size: 26px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Credits navigation">
+      <a href="../">← Game site</a><a href="https://github.com/nearbycoder/one-last-scuff">Source code ↗</a
+      ><a href="../play/">Play now →</a>
+    </nav>
+    <main class="paper">
+      <header>
+        <div>
+          <p class="eyebrow">Marlow High &nbsp;★&nbsp; 1978</p>
+          <h1>Tonight’s<br />program</h1>
+        </div>
+        <img src="../assets/art/wordmark.webp" alt="One Last Scuff" />
+      </header>
+      <p>
+        <strong>One Last Scuff</strong> is an original single-player game by
+        <a href="https://github.com/nearbycoder">nearbycoder</a>, developed with OpenAI Codex. Miss June and
+        her school are fictional. The part of the dance nobody sees is dedicated to the people who fold the
+        chairs.
+      </p>
+      <h2>On the record</h2>
+      <p>
+        June’s voice, the whir of the buffer, and both instrumental scores were created for this game with
+        OpenAI Sound. June has an original fictional voice.
+      </p>
+      <ul>
+        <li>
+          <a href="../assets/sound/wax.mp3">A Coat of Wax</a> plays while you work. Listen for the music
+          getting brighter as the floor gets shinier.
+        </li>
+        <li>
+          <a href="../assets/sound/front-door.mp3">Front Door, Please</a> plays at the dance and in
+          <a href="../media/one-last-scuff.mp4">the trailer</a>.
+          <a href="../media/one-last-scuff.vtt">English captions</a> are available.
+        </li>
+      </ul>
+      <h2>Behind the curtain</h2>
+      <p>
+        OpenAI ImageGen made the illustrations and lettering. Canvas draws the floor, lights, moving couples
+        and shoes. The
+        <a href="https://github.com/nearbycoder/one-last-scuff/tree/main/art">art book</a> includes the
+        original illustrations and prompts.
+      </p>
+      <p>
+        The game simulation is written in <a href="https://blood-lang.org/">Blood</a> and compiled to
+        WebAssembly. Blood is copyright © 2026 Anomaly and distributed under the
+        <a href="../licenses/blood.txt">MIT License</a>.
+      </p>
+      <h2>Sharing the game</h2>
+      <p>
+        Original code © 2026 nearbycoder, released under the <a href="../licenses/code.txt">MIT License</a>.
+        To the extent the publisher holds the rights, the original artwork, writing, audio and film are
+        available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the
+        <a href="https://github.com/nearbycoder/one-last-scuff/blob/main/ASSETS.md"
+          >asset credits and terms</a
+        >.
+      </p>
+      <p>
+        The typefaces have their own licenses. <a href="../licenses/dm-sans.txt">DM Sans</a>,
+        <a href="../licenses/graduate.txt">Graduate</a> and
+        <a href="../licenses/barlow-condensed.txt">Barlow Condensed</a> use the SIL Open Font License.
+      </p>
+      <p>
+        <a href="../licenses/ultra.txt">Ultra</a> © 2010 Brian J. Bonislawsky DBA Astigmatic (AOETI) and
+        <a href="../licenses/permanent-marker.txt">Permanent Marker</a> © 2010 Font Diner, Inc. are
+        distributed under Apache 2.0.
+      </p>
+      <p class="signature">Save me a dance. &nbsp;— June</p>
+    </main>
+  </body>
+</html>

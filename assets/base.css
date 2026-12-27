@@ -1,0 +1,111 @@
+@font-face {
+  font-family: DM;
+  src: url('fonts/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Condensed;
+  src: url('fonts/condensed.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Varsity;
+  src: url('fonts/varsity.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Marker;
+  src: url('fonts/marker.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Slab;
+  src: url('fonts/slab.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --ink: #071d25;
+  --night: #051820;
+  --paper: #ffedc5;
+  --butter: #ffb739;
+  --tangerine: #fa572a;
+  --brick: #b4371c;
+  --sea: #165056;
+  --mint: #88d9ba;
+  --cond: Condensed, Impact, sans-serif;
+  --body: DM, Arial, sans-serif;
+  --slab: Slab, Georgia, serif;
+  --script: Marker, cursive;
+  --sport: Varsity, serif;
+  font-family: var(--body);
+  color: var(--paper);
+  background: var(--night);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 5px;
+}
+img,
+svg,
+video {
+  display: block;
+}
+a {
+  color: inherit;
+}
+button,
+a,
+summary,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+}
+[hidden] {
+  display: none !important;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
