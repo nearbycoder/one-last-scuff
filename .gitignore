@@ -1,0 +1,7 @@
+/work/
+/.cache/
+/node_modules/
+*.dat
+.DS_Store
+*.log
+.env*

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>One Last Scuff · A slippery little prom night game</title>
+    <meta
+      name="description"
+      content="You polished away the brakes. Ride an industrial floor buffer in dress shoes, fix your own skid marks, and get June to the dance. Play free in your browser."
+    />
+    <meta name="theme-color" content="#081e25" />
+    <link rel="canonical" href="https://nearbycoder.github.io/one-last-scuff/" />
+    <meta property="og:title" content="One Last Scuff" />
+    <meta
+      property="og:description"
+      content="A floor buffer, two dress shoes, and one last dance. A free single-player game for phones and computers."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nearbycoder.github.io/one-last-scuff/" />
+    <meta property="og:image" content="https://nearbycoder.github.io/one-last-scuff/media/share.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Miss June rides a red industrial buffer across the golden reflection of a high school prom."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="One Last Scuff" />
+    <meta name="twitter:description" content="You polished away the brakes." />
+    <meta name="twitter:image" content="https://nearbycoder.github.io/one-last-scuff/media/share.jpg" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/art/after-hours.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/art/wordmark.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/fonts/condensed.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="module" src="site.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to game</a>
+    <svg aria-hidden="true" hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="spark" viewBox="0 0 32 32">
+        <path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0Z" fill="currentColor" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M3 12H21M14 5L21 12L14 19"
+          stroke="currentColor"
+          stroke-width="2.75"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path
+          d="M5 19L19 5M7 5H19V17"
+          stroke="currentColor"
+          stroke-width="2.5"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="film" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" fill="none" stroke-width="2.5" />
+        <path d="M13 9.7V22.3L23 16Z" fill="currentColor" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path
+          d="M5 5L19 19M5 19L19 5"
+          stroke="currentColor"
+          stroke-width="2.5"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <path
+          d="M15 15L21 21M6.8 10H13.2M10 6.8V13.2"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="booth" viewBox="0 0 84 64">
+        <path
+          stroke="currentColor"
+          fill="none"
+          stroke-width="5"
+          d="M11 15H25L30 7H54L59 15H73Q79 15 79 21V51Q79 57 73 57H11Q5 57 5 51V21Q5 15 11 15Z"
+        />
+        <circle cx="42" cy="35" r="16.5" stroke="currentColor" fill="none" stroke-width="4" />
+        <circle cx="42" cy="35" r="11" fill="currentColor" />
+        <path d="M41 28Q36 28 35 34" stroke="#f4b577" fill="none" stroke-width="3" stroke-linecap="round" />
+        <rect x="62" y="21" width="10" height="5" rx="1" fill="currentColor" />
+        <rect x="10" y="7" width="12" height="6" fill="currentColor" />
+      </symbol>
+      <symbol id="wings" viewBox="0 0 115 58">
+        <g fill="#ffb341">
+          <path d="M0 8H31V15H6ZM8 19H31V26H14ZM16 30H31V37H22Z" />
+          <path d="M115 8H84V15H109ZM107 19H84V26H101ZM99 30H84V37H93Z" />
+        </g>
+        <path
+          d="M28 4H50L57.5 22L65 4H87V15H83V41H87V52H63V41H67V25L57.5 45L48 25V41H52V52H28V41H32V15H28Z"
+          fill="#e74e29"
+          stroke="#ffebbf"
+          stroke-width="3"
+        />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <div class="gutter navigation">
+        <a class="masthead" href="#top" title="Back to top">
+          <svg aria-hidden="true"><use href="#wings" /></svg>
+          <span>Marlow High<small>Spring Formal ’78</small></span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#story">The game</a>
+          <a href="#controls">How to play</a>
+          <a class="source" href="https://github.com/nearbycoder/one-last-scuff"
+            >Source<svg aria-hidden="true"><use href="#link" /></svg
+          ></a>
+        </nav>
+        <button
+          id="jukebox"
+          aria-pressed="false"
+          aria-label="Side A. Play the prom record."
+          title="Spin the prom record"
+        >
+          <span class="disc" aria-hidden="true"></span>
+          <span class="record-label">Side A</span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <div class="scene">
+          <img
+            class="key-art"
+            src="assets/art/after-hours.webp"
+            alt="June in green coveralls and dress shoes, hanging on for dear life as her red twin-disc buffer slides across the gym."
+            fetchpriority="high"
+          />
+        </div>
+        <div class="gutter headliner">
+          <h1 id="name">
+            <img src="assets/art/wordmark.webp" alt="One Last Scuff" fetchpriority="high" />
+          </h1>
+          <p>You polished away the brakes.</p>
+          <div class="actions">
+            <a class="play" href="play/"
+              >Play now <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+            <a class="watch" href="media/one-last-scuff.mp4" data-film
+              ><svg aria-hidden="true"><use href="#film" /></svg>Watch trailer</a
+            >
+          </div>
+          <div class="subline">Free to play <i></i> Single player <i></i> No download</div>
+        </div>
+        <svg class="gleam" aria-hidden="true"><use href="#spark" /></svg>
+        <svg class="gleam little" aria-hidden="true"><use href="#spark" /></svg>
+      </section>
+      <div class="stripes" aria-hidden="true"></div>
+      <section id="story" class="paper" aria-labelledby="shift-title">
+        <div class="gutter yearbook">
+          <div class="copy">
+            <div class="eyebrow">
+              <svg aria-hidden="true"><use href="#spark" /></svg>The night shift
+            </div>
+            <h2 id="shift-title">
+              One more<br />
+              pass.
+            </h2>
+            <p>
+              June’s polished the gym for 31 proms. Every year she slips out the little door before the
+              first song. Tonight she wore her good shoes. Just in case.
+            </p>
+            <p>
+              Buff every last panel until you see the dance in the floor. The better it looks, the farther
+              you slide. Your heels will stop you, but each black track puts you right back to work.
+            </p>
+            <a class="underline" href="#controls"
+              >Learn the controls <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div class="album" role="region" aria-label="Gameplay photos" aria-roledescription="carousel">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="photo">
+              <a href="media/bleachers.jpg" id="enlarge" aria-label="Enlarge gameplay photo">
+                <img
+                  id="still"
+                  src="media/bleachers.jpg"
+                  width="1920"
+                  height="1080"
+                  alt="June banks between two folded bleachers on a half-polished court."
+                  loading="lazy"
+                />
+                <span
+                  ><svg aria-hidden="true"><use href="#expand" /></svg
+                ></span>
+              </a>
+              <div class="photo-details">
+                <p id="photo-note" aria-live="polite">Mind the bleachers.</p>
+                <div class="arrows">
+                  <button data-step="-1" aria-label="Previous photo">
+                    <svg aria-hidden="true"><use href="#arrow" /></svg>
+                  </button>
+                  <span id="position">2 / 5</span>
+                  <button data-step="1" aria-label="Next photo">
+                    <svg aria-hidden="true"><use href="#arrow" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="controls" aria-labelledby="how-title">
+        <div class="court-lines" aria-hidden="true"></div>
+        <div class="gutter instructions">
+          <div class="manual">
+            <div class="eyebrow">
+              <svg aria-hidden="true"><use href="#spark" /></svg>How to play
+            </div>
+            <h2 id="how-title">Learn the steps.</h2>
+            <p>
+              Get every bulb on the scoreboard lit. Then coast all the way into the closet. Both shoes have
+              to make it onto the mat.
+            </p>
+            <div id="devices" role="group" aria-label="Controls for your device">
+              <button data-device="keys" aria-pressed="true">Keyboard</button>
+              <button data-device="touch" aria-pressed="false">Touch</button>
+              <button data-device="mouse" aria-pressed="false">Mouse</button>
+              <button data-device="pad" aria-pressed="false">Gamepad</button>
+            </div>
+            <div id="bindings" aria-live="polite">
+              <dl>
+                <div>
+                  <dt><kbd>A</kbd> / <kbd>D</kbd></dt>
+                  <dd>Hold one pad to pivot around the other.</dd>
+                </div>
+                <div>
+                  <dt><kbd>A</kbd> + <kbd>D</kbd></dt>
+                  <dd>Power both pads to drive and polish.</dd>
+                </div>
+                <div>
+                  <dt><kbd>Release</kbd></dt>
+                  <dd>Glide. Raw wood grips. Gloss holds speed.</dd>
+                </div>
+                <div>
+                  <dt><kbd>Space</kbd></dt>
+                  <dd>Plant your heels. Buff over the marks to repair them.</dd>
+                </div>
+              </dl>
+              <p>Esc pauses. R retries a section. M mutes the gym.</p>
+            </div>
+          </div>
+          <div class="portrait">
+            <button id="june" aria-label="Miss June. Hear her talk about her shift.">
+              <img
+                loading="lazy"
+                src="assets/art/night-staff.webp"
+                width="844"
+                height="1126"
+                alt="Miss June, Marlow High custodian, with her trusty buffer."
+              />
+              <span class="autograph">Miss June</span>
+            </button>
+            <p id="quip" role="status" hidden></p>
+          </div>
+        </div>
+        <div class="gutter challenge">
+          <svg aria-hidden="true"><use href="#spark" /></svg>
+          <b>Dress shoes stay clean</b>
+          <p>Can you finish a shift without a single heel mark? Watch out for the door frame.</p>
+        </div>
+      </section>
+      <section class="paper invite" aria-labelledby="formal">
+        <div class="gutter">
+          <div class="ticket">
+            <div class="admit" aria-hidden="true">Admit one</div>
+            <div class="stub">
+              <p>Marlow High <span>★</span> Spring Formal ’78</p>
+              <h2 id="formal">Save me a dance.</h2>
+              <div class="actions">
+                <a class="play" href="play/"
+                  >Play now <svg aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+                <a class="watch" href="media/one-last-scuff.mp4" data-film
+                  ><svg aria-hidden="true"><use href="#film" /></svg>Watch trailer</a
+                >
+              </div>
+            </div>
+            <button id="booth-button" aria-label="Photo booth 25¢. Take a free souvenir photo.">
+              <svg aria-hidden="true"><use href="#booth" /></svg>
+              <span>Photo booth</span>
+              <b>25¢</b>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="gutter">
+        <a class="home" href="#top" aria-label="Back to top"
+          ><svg aria-hidden="true"><use href="#wings" /></svg
+        ></a>
+        <p>One Last Scuff <i></i> A game by <a href="https://github.com/nearbycoder">nearbycoder</a></p>
+        <nav aria-label="Footer">
+          <a href="media/one-last-scuff.mp4" data-film>Trailer</a>
+          <a href="credits/">Credits</a>
+          <a href="https://github.com/nearbycoder/one-last-scuff"
+            >Source code <svg aria-hidden="true"><use href="#link" /></svg
+          ></a>
+        </nav>
+      </div>
+    </footer>
+    <dialog id="theater" aria-labelledby="watch-title">
+      <section class="dialog-content">
+        <div class="bar">
+          <h2 id="watch-title">Gameplay trailer <span>01:04</span></h2>
+          <button data-close aria-label="Close trailer">
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
+        <video
+          id="trailer"
+          controls
+          playsinline
+          crossorigin="anonymous"
+          preload="none"
+          poster="media/poster.jpg"
+          aria-label="One Last Scuff gameplay trailer"
+        >
+          <source src="media/one-last-scuff.mp4" type="video/mp4" />
+          <track default kind="captions" srclang="en" label="English" src="media/one-last-scuff.vtt" />
+        </video>
+        <div class="extra">
+          <details>
+            <summary>Read transcript</summary>
+            <div class="transcript">
+              <p>
+                Brass kicks in. A mirror ball shines on polished wood. Two black tracks cut through the
+                reflection.
+              </p>
+              <p>
+                <b>June</b> “You ever try to stop on a floor this shiny? I got two ways. Left heel. Right
+                heel.”
+              </p>
+              <p>Marlow High, prom night ’78. June fires up her red floor buffer under the basket.</p>
+              <p><b>June</b> “One pad to turn. Both to go.”</p>
+              <p>The spinning pads uncover a dance in the floor. June plants her heels with a squeal.</p>
+              <p><b>June</b> “Well, I polished away the brakes.”</p>
+              <p>
+                She banks around the bleachers, dodges folding chairs, and lights every bulb. A bell rings.
+              </p>
+              <p><b>June</b> “Easy now. Coast onto the mat.”</p>
+              <p>One pad clips the closet. June spins back onto the court. Twelve panels go dark.</p>
+              <p>
+                <b>June</b> “And there goes my whole evening. Thirty-one proms I’ve worked in this gym.
+                Every year, I go home through that little door. But tonight, there’s a ticket with my name
+                on it.”
+              </p>
+              <p>A ticket reads “Miss June. Front door, please.” She turns and buffs away the scuffs.</p>
+              <p><b>June</b> “Look at those marks. They’re teaching me the steps.”</p>
+              <p>She glides onto the mat. The door shuts and the scuffs return as a glowing drawing.</p>
+              <p><b>June</b> “One Last Scuff. Save me a dance.”</p>
+              <p>The last chord rings out. Play free in your browser.</p>
+            </div>
+          </details>
+          <div class="downloads">
+            <a href="media/one-last-scuff.mp4" download>MP4</a
+            ><a href="media/one-last-scuff.vtt" download>Captions</a>
+          </div>
+        </div>
+      </section>
+    </dialog>
+    <dialog id="lightbox" aria-label="Enlarged gameplay photo">
+      <section class="dialog-content">
+        <div class="bar">
+          <h2 id="enlarged-note">Gameplay photos</h2>
+          <button data-close aria-label="Close photo">
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
+        <img id="full" alt="" width="1920" height="1080" />
+        <div class="arrows">
+          <button data-step="-1" aria-label="Previous photo">
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+          <span id="enlarged-position"></span>
+          <button data-step="1" aria-label="Next photo">
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+    </dialog>
+    <dialog id="booth-window" aria-label="Prom photo booth">
+      <section class="dialog-content">
+        <div class="bar">
+          <h2>Prom photo booth</h2>
+          <button data-close aria-label="Close photo booth">
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
+        <div class="output">
+          <img
+            loading="lazy"
+            src="assets/booth.svg"
+            alt="A strip of three rejected passport photos. A giraffe in a bow tie tries three poses but the camera crops out both ears every time."
+          />
+          <div>
+            <strong>Rejected</strong>
+            <p>Both ears must be visible.</p>
+            <small aria-live="polite">At least the bow tie made it.</small>
+            <button id="retake">Try another pose</button>
+          </div>
+        </div>
+      </section>
+    </dialog>
+    <div id="now-playing" role="status" hidden></div>
+  </body>
+</html>

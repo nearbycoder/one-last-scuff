@@ -1,0 +1,39 @@
+{
+  "name": "one-last-scuff",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "./scripts/blood.sh build",
+    "test": "node --test tests/*.test.mjs",
+    "test:blood": "./scripts/blood.sh test",
+    "check": "./scripts/blood.sh check && ./scripts/blood.sh lint",
+    "qa": "node scripts/qa.mjs",
+    "qa:all": "node scripts/qa.mjs --all",
+    "qa:live": "node scripts/qa.mjs --all --live",
+    "test:a11y": "node tests/accessibility.mjs",
+    "test:media": "node tests/release.mjs",
+    "test:live": "node tests/release.mjs --live",
+    "art": "node scripts/art.mjs",
+    "stills": "node scripts/capture.mjs && node scripts/render.mjs",
+    "film": "node scripts/capture.mjs --reel && node scripts/mix.mjs && node scripts/render.mjs --encode",
+    "format": "prettier --write site scripts tests trailer"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "6.0.0",
+    "@fontsource/barlow-condensed": "6.0.1",
+    "@fontsource/graduate": "6.0.1",
+    "@fontsource/permanent-marker": "6.0.0",
+    "@fontsource/ultra": "6.0.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6"
+  },
+  "description": "A three-button game about over-polishing a gym floor, built with Blood and WebAssembly.",
+  "repository": "github:nearbycoder/one-last-scuff",
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}

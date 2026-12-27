@@ -1,0 +1,383 @@
+namespace scuff
+
+// A section ends on the rubber mat. Since black marks deactivate panels,
+// reaching 100% is reversible right up until both shoes clear the court.
+// Cell values: 0 raw, 1 gloss, 2 scarred. Negative values are fixed scenery.
+priv fn furniture(room: u32, x: u64, y: u64) -> f64 {
+    if room == 0 { return 0.0 }
+    if room == 1 {
+        if (x == 2 && y == 1) || (x == 7 && y == 4) { return -1.0 }
+        if (y == 0 && x >= 5 && x <= 7) || (y == 5 && x >= 1 && x <= 3) { return -2.0 }
+        return 0.0
+    }
+    if (x == 2 && y == 2) || (x == 9 && y == 4) { return -1.0 }
+    if (y == 0 && x >= 3 && x <= 5) || (y == 6 && x >= 6 && x <= 8) { return -2.0 }
+    if room == 3 {
+        if (x == 5 && (y == 2 || y == 3)) || (x == 8 && y == 1)
+          || (x == 3 && y == 5) || (x == 10 && y == 2) { return -3.0 }
+    }
+    0.0
+}
+
+priv fn set_room(mut s: [f64], room: u32, unlocked: f64) {
+    for i in 0..SIZE { s[i] = 0.0 }
+    let cols = 8 + 2 * std.num.min(room, 2).to_u64()
+    let rows = 5 + std.num.min(room, 2).to_u64()
+    s[VERSION] = ABI
+    s[ROOM] = room.to_f64()
+    s[UNLOCK] = unlocked
+    s[COLS] = cols.to_f64()
+    s[ROWS] = rows.to_f64()
+    s[WIDTH] = cols.to_f64() * TILE
+    s[HEIGHT] = rows.to_f64() * TILE
+    s[GAP] = if room == 0 { 73.0 } else if room == 1 { 63.0 } else { 56.0 }
+    s[MOUTH] = if room <= 1 { 1.5 * TILE } else { 0.5 * s[HEIGHT] }
+    s[X] = 1.5 * TILE
+    s[Y] = 3.5 * TILE
+    s[HEEL_LX] = s[X] - HEEL
+    s[HEEL_RX] = s[HEEL_LX]
+    s[HEEL_LY] = s[Y] - STANCE
+    s[HEEL_RY] = s[Y] + STANCE
+    s[ADVANCE] = -1.0
+    s[CLEAN_RUN] = 1.0
+    for y in 0..rows {
+        for x in 0..cols {
+            let tile = furniture(room, x, y)
+            s[CELL + y * cols + x] = tile
+            if tile == 0.0 { s[TOTAL] += 1.0 }
+        }
+    }
+}
+
+@export("scuff_start")
+pub fn start(mut s: [f64], room: u32, unlocked: u32) -> u32 {
+    initialize(mut s, room, unlocked)
+}
+
+pub fn initialize(mut s: [f64], room: u32, unlocked: u32) -> u32 {
+    if s.len() != SIZE || room > 3 || room > unlocked || unlocked > 3 { return 0 }
+    set_room(mut s, room, unlocked.to_f64())
+    1
+}
+
+@export("scuff_next")
+pub fn next(mut s: [f64]) -> u32 {
+    if s.len() != SIZE || s[VERSION] != ABI || s[END] == 0.0 || s[ADVANCE] < 0.0 { return 0 }
+    let room = s[ADVANCE].to_u32()
+    let unlocked = s[UNLOCK]
+    if room > 3 || room.to_f64() > unlocked { return 0 }
+    set_room(mut s, room, unlocked)
+    1
+}
+
+priv fn tile_at(s: [f64], x: f64, y: f64) -> u64 {
+    if x < 0.0 || x >= s[WIDTH] || y < 0.0 || y >= s[HEIGHT] { return SIZE }
+    (y / TILE).to_u64() * s[COLS].to_u64() + (x / TILE).to_u64()
+}
+
+priv fn slick(s: [f64], x: f64, y: f64) -> f64 {
+    let index = tile_at(s, x, y)
+    if index == SIZE { return 0.0 }
+    // Give fresh wax time to cure under a moving brush. The return journey slips.
+    if s[CELL + index] == 1.0 && s[TICK] - s[CHANGED + index] > 23.0 { 1.0 } else { 0.0 }
+}
+
+// Test against the centre of every panel reached by a live brush. Spin-down
+// matters: contacts below the engagement speed leave the rough finish intact.
+priv fn polish(mut s: [f64], x: f64, y: f64, rpm: f64) {
+    if rpm < 0.45 { return }
+    let reach = if rpm < 0.75 { 21.0 } else { 26.25 }
+    let cols = s[COLS].to_u64()
+    let rows = s[ROWS].to_u64()
+    let start_x = std.f64.max((x - reach) / TILE, 0.0).to_u64()
+    let start_y = std.f64.max((y - reach) / TILE, 0.0).to_u64()
+    let end_x = std.num.min(cols, ((x + reach) / TILE).to_u64() + 1)
+    let end_y = std.num.min(rows, ((y + reach) / TILE).to_u64() + 1)
+    for row in start_y..end_y {
+        for col in start_x..end_x {
+            let i = row * cols + col
+            let tile = s[CELL + i]
+            if tile == 0.0 || tile == 2.0 {
+                let dx = x - (col.to_f64() + 0.5) * TILE
+                let dy = y - (row.to_f64() + 0.5) * TILE
+                if dx * dx + dy * dy <= reach * reach {
+                    if tile == 2.0 {
+                        s[DIRTY] -= 1.0
+                        s[FIXED] += 1.0
+                    }
+                    s[CELL + i] = 1.0
+                    s[CHANGED + i] = s[TICK]
+                    s[RUBBED + i] = s[TICK]
+                    s[CLEAN] += 1.0
+                    s[COMBO] += 1.0
+                    s[BEST] = std.f64.max(s[BEST], s[COMBO])
+                    s[COVERED] = std.f64.max(s[COVERED], s[CLEAN])
+                }
+            }
+        }
+    }
+}
+
+priv fn mark(mut s: [f64], x: f64, y: f64) {
+    let i = tile_at(s, x, y)
+    if i == SIZE || s[CELL + i] < 0.0 || s[CELL + i] == 2.0 { return }
+    if s[CELL + i] == 1.0 {
+        s[CLEAN] -= 1.0
+        s[LOST] += 1.0
+        s[LAST_LOSS] = s[TICK]
+        s[COMBO] = 0.0
+    }
+    s[DIRTY] += 1.0
+    s[CELL + i] = 2.0
+    s[CHANGED + i] = s[TICK]
+}
+
+priv fn finish(mut s: [f64]) {
+    if s[CLEAN] == s[TOTAL] {
+        if s[GOAL] == 0.0 { s[GOAL] = s[TICK] }
+    } else if s[GOAL] > 0.0 {
+        s[GOAL] = 0.0
+        s[RESCUES] += 1.0
+    }
+    let edge = s[WIDTH]
+    let in_bay = s[X] > edge + RADIUS + PAD * std.f64.abs(std.f64.sin(s[ANGLE]))
+    let left_safe = s[HEEL_LX] > edge + 3.0 && std.f64.abs(s[HEEL_LY] - s[MOUTH]) < s[GAP] - 3.0
+    let right_safe = s[HEEL_RX] > edge + 3.0 && std.f64.abs(s[HEEL_RY] - s[MOUTH]) < s[GAP] - 3.0
+    if in_bay && left_safe && right_safe && s[SPIN] == 0.0 {
+        s[MAT] = 1.0
+        if s[GOAL] > 0.0 {
+            s[END] = s[TICK]
+            s[STORY] = 3.0
+            s[VX] = 0.0
+            s[VY] = 0.0
+            s[YAW] = 0.0
+            s[SPEED] = 0.0
+            s[LEFT] = 0.0
+            s[RIGHT] = 0.0
+            s[ADVANCE] = std.f64.min(s[ROOM] + 1.0, 3.0)
+            s[UNLOCK] = std.f64.max(s[UNLOCK], s[ADVANCE])
+        }
+    } else {
+        s[MAT] = 0.0
+    }
+    if s[STORY] < 1.0 && s[COVERED] >= s[TOTAL] * 0.32 { s[STORY] = 1.0 }
+    if s[STORY] < 2.0 && s[COVERED] >= s[TOTAL] * 0.68 { s[STORY] = 2.0 }
+}
+
+// Resolve one contact along the inward normal. Tangential speed survives the
+// rubber. Only a hard normal impulse, or clipping a jamb at speed, trips June.
+priv fn contact(mut s: [f64], nx: f64, ny: f64, depth: f64, side: f64, jamb: bool) {
+    s[X] += nx * depth
+    s[Y] += ny * depth
+    let hit = -(s[VX] * nx + s[VY] * ny)
+    if hit <= 0.0 { return }
+    let hard = hit > 205.0 || (jamb && hit > 102.0 && s[SPEED] > 157.0)
+    let rebound = if hard { 1.52 } else if hit < 55.0 { 1.02 } else { 1.36 }
+    s[VX] += nx * hit * rebound
+    s[VY] += ny * hit * rebound
+    if hit > 36.0 && s[TIMEOUT] == 0.0 {
+        s[BUMP] = hit
+        s[BANKS] += 1.0
+        s[TIMEOUT] = 10.0
+    }
+    if hard && s[GRACE] == 0.0 {
+        s[SPIN] = 30.0
+        s[SWING] = side
+        s[GRACE] = 62.0
+        s[CRASHES] += 1.0
+        s[LEFT] *= 0.25
+        s[RIGHT] *= 0.25
+        if jamb { s[FRAME] += 1.0 }
+    }
+}
+
+priv fn round_hit(mut s: [f64], dx: f64, dy: f64, size: f64, side: f64, jamb: bool) {
+    let len2 = dx * dx + dy * dy
+    if len2 > 0.000001 && len2 < size * size {
+        let d = std.f64.sqrt(len2)
+        contact(mut s, dx / d, dy / d, size - d, side, jamb)
+    }
+}
+
+priv fn walls(mut s: [f64], ox: f64, oy: f64, side: f64) {
+    let edge = s[WIDTH]
+    let left = s[MOUTH] - s[GAP]
+    let right = s[MOUTH] + s[GAP]
+    let x = s[X] + ox
+    let y = s[Y] + oy
+    if x < RADIUS { contact(mut s, 1.0, 0.0, RADIUS - x, side, false) }
+    if y < RADIUS { contact(mut s, 0.0, 1.0, RADIUS - y, side, false) }
+    if y > s[HEIGHT] - RADIUS {
+        let correction = y - s[HEIGHT] + RADIUS
+        contact(mut s, 0.0, -1.0, correction, side, false)
+    }
+    if x > edge - RADIUS {
+        if x < edge && (y < left || y > right) {
+            let jamb = y > left - 11.0 && y < right + 11.0
+            contact(mut s, -1.0, 0.0, x - edge + RADIUS, side, jamb)
+        } else if x >= edge {
+            if y < left + RADIUS { contact(mut s, 0.0, 1.0, left + RADIUS - y, side, true) }
+            if y > right - RADIUS { contact(mut s, 0.0, -1.0, y - right + RADIUS, side, true) }
+            if x > edge + DEPTH - RADIUS {
+                s[X] -= x - edge - DEPTH + RADIUS
+                s[VX] = std.f64.min(s[VX], 0.0)
+            }
+        } else {
+            round_hit(mut s, x - edge, y - left, RADIUS, side, true)
+            round_hit(mut s, x - edge, y - right, RADIUS, side, true)
+        }
+    }
+    if s[ROOM] == 0.0 { return }
+    let cols = s[COLS].to_u64()
+    let rows = s[ROWS].to_u64()
+    let cx = ((s[X] + ox) / TILE).to_u64()
+    let cy = ((s[Y] + oy) / TILE).to_u64()
+    let lo_col = if cx == 0 { 0 } else { cx - 1 }
+    let lo_row = if cy == 0 { 0 } else { cy - 1 }
+    for row in lo_row..std.num.min(rows, cy + 2) {
+        for col in lo_col..std.num.min(cols, cx + 2) {
+            let kind = s[CELL + row * cols + col]
+            if kind < 0.0 {
+                let dx = s[X] + ox - (col.to_f64() + 0.5) * TILE
+                let dy = s[Y] + oy - (row.to_f64() + 0.5) * TILE
+                if kind == -2.0 {
+                    // Undercut folded seats. The last half-plank is reachable.
+                    let rx = dx - std.f64.clamp(dx, -24.0, 24.0)
+                    let ry = dy - std.f64.clamp(dy, -16.0, 16.0)
+                    round_hit(mut s, rx, ry, RADIUS + 4.0, side, false)
+                } else {
+                    let radius = if kind == -1.0 { 21.5 } else { 19.0 }
+                    round_hit(mut s, dx, dy, RADIUS + radius, side, false)
+                }
+            }
+        }
+    }
+}
+
+priv fn shoe(mut s: [f64], slot: u64, x: f64, y: f64) {
+    let px = std.f64.clamp(x, 2.0, s[WIDTH] + DEPTH - 2.0)
+    let py = std.f64.clamp(y, 2.0, s[HEIGHT] - 2.0)
+    if px >= s[WIDTH] && std.f64.abs(py - s[MOUTH]) > s[GAP] {
+        // She's straddling the jamb. A heel outside the mat stays on wood.
+        px = s[WIDTH] - 2.0
+    }
+    s[slot] = px
+    s[slot + 1] = py
+    if s[STAMP] > 0.0 { mark(mut s, px, py) }
+}
+
+priv fn spool(spin: f64, live: bool) -> f64 {
+    if live { std.f64.min(1.0, spin + 0.26) } else { std.f64.max(0.0, spin - 0.082) }
+}
+
+// A driven pad pulls backwards around the idle pad when working alone.
+// Engage both clutches and the machine surges forward. Independent momentum
+// keeps a pivot from cancelling an existing glide. A / D are always port /
+// starboard relative to the machine, including when the camera is rotated.
+priv fn move_machine(mut s: [f64], left: bool, right: bool, brake: bool) {
+    let angle = s[ANGLE]
+    let fx = std.f64.cos(angle)
+    let fy = std.f64.sin(angle)
+    let x = s[X]
+    let y = s[Y]
+    let l = slick(s, x + fy * PAD, y - fx * PAD)
+    let r = slick(s, x - fy * PAD, y + fx * PAD)
+    let gliding = (l + r) * 0.5
+    s[SLIP] = gliding
+    let dizzy = s[SPIN] > 0.0
+    let tandem = left && right && !dizzy
+    let pivot = if left == right || dizzy { 0.0 } else if left { -1.0 } else { 1.0 }
+    s[LEFT] = spool(s[LEFT], left && !dizzy)
+    s[RIGHT] = spool(s[RIGHT], right && !dizzy)
+    let turn = pivot * (2.74 + gliding * 0.34)
+    let yaw = s[YAW] + (turn - s[YAW]) * (0.48 - gliding * 0.16)
+    if dizzy {
+        yaw = s[SWING] * (3.6 + s[SPIN] * 0.17)
+    } else if std.f64.abs(yaw) < 0.012 {
+        yaw = 0.0
+    }
+    s[YAW] = yaw
+    s[ANGLE] += yaw / 60.0
+    let dx = std.f64.cos(s[ANGLE])
+    let dy = std.f64.sin(s[ANGLE])
+    let vx = s[VX]
+    let vy = s[VY]
+    let mag = std.f64.sqrt(vx * vx + vy * vy)
+    let drag = if tandem { 2.45 - 1.18 * gliding } else { 4.2 - 3.42 * gliding }
+    if pivot != 0.0 { drag += 0.64 }
+    if dizzy { drag = 0.95 }
+    // Rubber mat takes almost all the energy away a little way inside.
+    if x > s[WIDTH] + 27.0 && pivot == 0.0 {
+        drag = if tandem { 4.5 } else { 3.1 }
+        if x >= s[WIDTH] + 80.0 && vx >= 0.0 { drag = 20.0 }
+    }
+    if brake {
+        drag = 0.72 + 132.0 / std.f64.max(1.0, mag)
+    }
+    let damp = std.f64.max(0.0, 1.0 - drag / 60.0)
+    vx *= damp
+    vy *= damp
+    if tandem && !brake {
+        let slide = -vx * dy + vy * dx
+        let grip = (7.0 - 3.5 * gliding) / 60.0
+        let torque = if mag < 89.0 { 620.0 } else { 423.0 }
+        vx += dx * torque / 60.0 + dy * slide * grip
+        vy += dy * torque / 60.0 - dx * slide * grip
+    }
+    if std.f64.abs(vx) < 0.9 { vx = 0.0 }
+    if std.f64.abs(vy) < 0.9 { vy = 0.0 }
+    let speed = std.f64.sqrt(vx * vx + vy * vy)
+    let limit = 290.0 + 11.0 * s[ROOM]
+    if speed > limit {
+        vx *= limit / speed
+        vy *= limit / speed
+        speed = limit
+    }
+    s[VX] = vx
+    s[VY] = vy
+    s[SPEED] = speed
+    // The idle brush describes a fixed point during a pure pivot.
+    s[X] += vx / 60.0 + (fy - dy) * PAD * pivot
+    s[Y] += vy / 60.0 + (dx - fx) * PAD * pivot
+    // A second pass settles a pair of contacts at corners.
+    for _ in 0..2 {
+        walls(mut s, dy * PAD, -dx * PAD, -1.0)
+        walls(mut s, -dy * PAD, dx * PAD, 1.0)
+    }
+    let px = s[X]
+    let py = s[Y]
+    let ld = s[LEFT]
+    let rd = s[RIGHT]
+    polish(mut s, px + dy * PAD, py - dx * PAD, ld)
+    polish(mut s, px - dy * PAD, py + dx * PAD, rd)
+    s[STAMP] = if s[SPIN] > 0.0 { 2.0 } else if brake { 1.0 } else { 0.0 }
+    let back = if s[SPIN] > 0.0 { HEEL + 7.0 } else { HEEL }
+    shoe(mut s, HEEL_LX, px - dx * back + dy * STANCE, py - dy * back - dx * STANCE)
+    shoe(mut s, HEEL_RX, px - dx * back - dy * STANCE, py - dy * back + dx * STANCE)
+    if s[STAMP] > 0.0 && (s[HEEL_LX] < s[WIDTH] || s[HEEL_RX] < s[WIDTH]) {
+        s[CLEAN_RUN] = 0.0
+    }
+    if s[SPIN] > 0.0 { s[SPIN] -= 1.0 }
+    s[RIDE] += speed / 60.0
+    s[DRIVE] += (ld + rd) * 0.5
+}
+
+@export("scuff_tick")
+pub fn tick(mut s: [f64], keys: u32) -> u32 {
+    simulate(mut s, keys)
+}
+
+pub fn simulate(mut s: [f64], keys: u32) -> u32 {
+    if s.len() != SIZE || s[VERSION] != ABI || keys > 7 { return 0 }
+    if s[END] > 0.0 { return 2 }
+    s[TICK] += 1.0
+    s[BUMP] = 0.0
+    if s[TIMEOUT] > 0.0 { s[TIMEOUT] -= 1.0 }
+    if s[GRACE] > 0.0 { s[GRACE] -= 1.0 }
+    let brake = keys >= 4
+    if brake && s[INPUT] < 4.0 { s[PLANTS] += 1.0 }
+    s[INPUT] = keys.to_f64()
+    move_machine(mut s, keys % 2 == 1, (keys / 2) % 2 == 1, brake)
+    finish(mut s)
+    if s[END] > 0.0 { 2 } else { 1 }
+}

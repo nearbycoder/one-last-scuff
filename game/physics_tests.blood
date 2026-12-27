@@ -1,0 +1,79 @@
+namespace scuff
+
+priv fn setup(room: u32) -> Vec<f64> {
+    let a = Vec.filled<f64>(SIZE, 0.0)
+    assert initialize(mut a.items.slice_mut(0, SIZE), room, room) == 1
+    a
+}
+
+priv fn drive(mut a: Vec<f64>, mask: u32, n: u64) {
+    for _ in 0..n {
+        assert simulate(mut a.items.slice_mut(0, SIZE), mask) > 0
+    }
+}
+
+test "locks and view length checked before first write" {
+    let a = Vec.filled<f64>(SIZE, 0.0)
+    assert start(mut a.items.slice_mut(0, 24), 0, 0) == 0
+    assert start(mut a.items.slice_mut(0, SIZE), 2, 1) == 0
+    assert a[VERSION] == 0.0
+    assert start(mut a.items.slice_mut(0, SIZE), 0, 0) == 1
+    assert next(mut a.items.slice_mut(0, SIZE)) == 0
+    assert tick(mut a.items.slice_mut(0, SIZE), 8) == 0
+}
+
+test "turns keep the unpowered pad still" {
+    let a = setup(0)
+    let b = setup(0)
+    drive(mut a, 1, 29)
+    drive(mut b, 2, 29)
+    assert std.f64.abs(a[ANGLE] + b[ANGLE]) < 0.00001
+    assert a[ANGLE] < -1.1 && b[ANGLE] > 1.1
+    let x = a[X] - std.f64.sin(a[ANGLE]) * PAD
+    let y = a[Y] + std.f64.cos(a[ANGLE]) * PAD
+    assert std.f64.abs(x - 84.0) < 0.00001
+    assert std.f64.abs(y - 213.0) < 0.00001
+    assert a[LEFT] == 1.0 && a[RIGHT] == 0.0
+}
+
+test "the return trip holds speed and unpowered pads stop polishing" {
+    let a = setup(0)
+    let b = setup(0)
+    // Controlled equal velocity comparison on dry wood and cured wax.
+    for i in 0..40 { b[CELL + i] = 1.0 }
+    b[CLEAN] = 40.0
+    a[TICK] = 60.0
+    b[TICK] = 60.0
+    a[VX] = 165.0
+    b[VX] = 165.0
+    drive(mut a, 0, 60)
+    drive(mut b, 0, 60)
+    assert b[X] - 84.0 > 2.0 * (a[X] - 84.0)
+    assert a[CLEAN] == 0.0 && a[LEFT] == 0.0 && a[RIGHT] == 0.0
+}
+
+test "shoes write behind the pads and the loss persists" {
+    let s = setup(0)
+    drive(mut s, 3, 110)
+    let done = s[CLEAN]
+    assert done >= 5.0
+    drive(mut s, 4, 50)
+    assert s[PLANTS] == 1.0
+    assert s[DIRTY] >= 1.0 && s[CLEAN] < done
+    assert s[HEEL_LX] < s[X] && s[HEEL_LY] != s[HEEL_RY]
+    assert s[CLEAN_RUN] == 0.0
+    let lost = s[LOST]
+    drive(mut s, 0, 80)
+    assert s[LOST] == lost
+}
+
+test "the mat is a clean stop but not a shortcut" {
+    let s = setup(2)
+    drive(mut s, 3, 300)
+    assert s[MAT] == 1.0
+    assert s[END] == 0.0
+    assert s[DIRTY] == 0.0
+    let room = s[ROOM]
+    assert next(mut s.items.slice_mut(0, SIZE)) == 0
+    assert s[ROOM] == room
+}

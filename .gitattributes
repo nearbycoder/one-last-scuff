@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.mp3 binary
+*.mp4 binary
+*.wav binary
+*.flac binary
+*.webp binary
+*.wasm binary
+
+# Preserve the original whitespace of the vendored font notices.
+site/licenses/*.txt -whitespace

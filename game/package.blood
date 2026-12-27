@@ -1,0 +1,6 @@
+Package {
+    name: "scuff"
+    ffi: Ffi {
+        symbols: ["scuff_*"]
+    }
+}
