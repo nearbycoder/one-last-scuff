@@ -186,7 +186,7 @@ captions.push(
 // Place short effects with the line they accompany to avoid flicker.
 const keep = captions.sort((a, b) => a[0] - b[0])
 keep[0][0] = 0.1
-keep[0][2] = '[Brass hits, then a squeal]\n' + keep[0][2]
+keep[0][2] = '[Brass riff]\n' + keep[0][2]
 keep[1][2] = 'I got two ways.\nLeft heel. [Thump] Right heel. [Thump]'
 keep[2][2] = '[Motor starts] ' + keep[2][2]
 const ts = (s) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23)

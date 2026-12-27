@@ -22,6 +22,9 @@ const dims = [
 const wait = { timeout: 18000 }
 async function verifyVideo(page, selector) {
   const player = page.locator(selector)
+  const started = performance.now()
+  await page.waitForFunction((sel) => document.querySelector(sel).readyState >= 1, selector, wait)
+  const metadata = performance.now() - started
   await page.waitForFunction(
     (sel) => {
       const v = document.querySelector(sel)
@@ -42,13 +45,15 @@ async function verifyVideo(page, selector) {
     muted: v.muted,
     audio: v.webkitAudioDecodedByteCount ?? v.mozHasAudio ?? v.audioTracks?.length,
   }))
-  assert.equal(data.width, 1920)
-  assert.equal(data.height, 1080)
+  assert.equal(data.width, 1280)
+  assert.equal(data.height, 720)
   assert.equal(Math.round(data.duration), 64)
   assert.equal(data.length, 19)
+  assert.ok(data.transcript.startsWith('[Brass riff]'))
   assert.ok(data.transcript.includes('whole evening'))
   assert.equal(data.muted, false)
   if (data.audio !== undefined) assert.ok(data.audio)
+  const seek = performance.now()
   await player.evaluate((v) => {
     v.currentTime = 31.7
   })
@@ -59,6 +64,31 @@ async function verifyVideo(page, selector) {
     },
     selector,
     wait
+  )
+  const afterSeek = performance.now()
+  await player.evaluate((v) => {
+    v.currentTime = 1
+  })
+  await page.waitForFunction(
+    (sel) => {
+      const v = document.querySelector(sel)
+      return v.currentTime < 3.52 && !v.seeking && v.textTracks[0].activeCues?.[0]?.text.includes('shiny')
+    },
+    selector,
+    wait
+  )
+  console.log(
+    name,
+    selector,
+    'metadata',
+    Math.round(metadata),
+    'ms, playing in',
+    Math.round(seek - started),
+    'ms, forward seek and 300 ms playback',
+    Math.round(afterSeek - seek),
+    'ms, backward seek',
+    Math.round(performance.now() - afterSeek),
+    'ms'
   )
   await player.evaluate((v) => {
     v.currentTime = 62.75
@@ -142,6 +172,8 @@ async function checkSite() {
   assert.equal(poses.size, 4)
   await page.locator('#booth-window [data-close]').click()
   await page.locator('.hero .watch').click()
+  assert.equal(await page.locator('.downloads a[download]').count(), 3)
+  assert.ok(await page.locator('.downloads a[href="media/one-last-scuff.mp4"]').isVisible())
   await verifyVideo(page, '#trailer')
   await page.locator('summary').click()
   assert.ok(await page.locator('.transcript').isVisible())
@@ -196,7 +228,7 @@ async function otherOrigin() {
     route.fulfill({
       contentType: 'text/html',
       body: `
-    <video crossorigin="anonymous" controls playsinline src="${base}media/one-last-scuff.mp4">
+    <video crossorigin="anonymous" controls playsinline preload="none" src="${base}media/one-last-scuff-web.mp4">
     <track kind="captions" srclang="en" default src="${base}media/one-last-scuff.vtt">
     </video><button onclick="document.querySelector('video').play()">Play</button>`,
     })

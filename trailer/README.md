@@ -1,8 +1,8 @@
 # Save me a dance
 
-[![June and the buffer in the gym.](../site/media/poster.jpg)](https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff.mp4)
+[![June and the buffer in the gym.](../site/media/poster.jpg)](https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff-web.mp4)
 
-[Watch the film](https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff.mp4) · [English captions](../site/media/one-last-scuff.vtt) · [Film and transcript on the game site](https://nearbycoder.github.io/one-last-scuff/)
+[Watch the film](https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff-web.mp4) · [1080p MP4](https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff.mp4) · [English captions](../site/media/one-last-scuff.vtt) · [Film and transcript on the game site](https://nearbycoder.github.io/one-last-scuff/)
 
 The film runs 64 seconds. It opens on a perfect floor, lets June explain the two brakes she has left, then returns to the same run for a hard lesson at the closet door.
 
@@ -28,7 +28,9 @@ These commands replace the media in [site/media/](../site/media/). The input tim
 4. [mix.mjs](../scripts/mix.mjs) places the recorded sounds, June's narration and the original disco score _Front Door, Please_ in stereo at 48 kHz. It lowers the band around the voice, limits the mix with headroom, writes `work/mix.wav` and times 19 English WebVTT cues.
 5. [render.mjs](../scripts/render.mjs) sends the edited frames to FFmpeg at 30 fps. The MP4 contains H.264 in 4:2:0 Rec. 709 with stereo AAC audio and a front-loaded movie index for progressive playback.
 
-If a capture is interrupted, `node scripts/capture.mjs --reel --resume` fills missing frames. Only reuse frames from the same game and cut list. Then run `node scripts/mix.mjs` and `node scripts/render.mjs --encode`.
+6. [web-video.mjs](../scripts/web-video.mjs) makes the smaller 1280 × 720 site and arcade copy. A two-pass encode places keyframes on cuts and keeps gaps at or below 40 frames for scrubbing. It copies the original AAC stream without re-encoding. Both files use the same English WebVTT track. Run `npm run film:web` to make just this copy from the full-resolution MP4.
+
+If a capture is interrupted, `node scripts/capture.mjs --reel --resume` fills missing frames. Only reuse frames from the same game and cut list. Then run `node scripts/mix.mjs` and `node scripts/render.mjs --encode`, then `npm run film:web`.
 
 ## The moment at the door
 

@@ -17,7 +17,8 @@
     "test:live": "node tests/release.mjs --live",
     "art": "node scripts/art.mjs",
     "stills": "node scripts/capture.mjs && node scripts/render.mjs",
-    "film": "node scripts/capture.mjs --reel && node scripts/mix.mjs && node scripts/render.mjs --encode",
+    "film": "node scripts/capture.mjs --reel && node scripts/mix.mjs && node scripts/render.mjs --encode && npm run film:web",
+    "film:web": "node scripts/web-video.mjs",
     "format": "prettier --write site scripts tests trailer"
   },
   "devDependencies": {

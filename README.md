@@ -2,7 +2,7 @@
 
 [![Miss June rides a red floor buffer across the reflection of a high-school prom.](site/media/cover.jpg)](https://nearbycoder.github.io/one-last-scuff/play/)
 
-**[Play in your browser](https://nearbycoder.github.io/one-last-scuff/play/)** · [Game site](https://nearbycoder.github.io/one-last-scuff/) · [Gameplay trailer](https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff.mp4) · [English captions](site/media/one-last-scuff.vtt) · [Credits](ASSETS.md)
+**[Play in your browser](https://nearbycoder.github.io/one-last-scuff/play/)** · [Game site](https://nearbycoder.github.io/one-last-scuff/) · [Gameplay trailer](https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff-web.mp4) · [1080p MP4](https://nearbycoder.github.io/one-last-scuff/media/one-last-scuff.mp4) · [English captions](site/media/one-last-scuff.vtt) · [Credits](ASSETS.md)
 
 Marlow High, 1978. June has set up thirty-one proms and slipped out the supply closet door before the first song every time. Tonight she wore her good shoes. Just in case.
 

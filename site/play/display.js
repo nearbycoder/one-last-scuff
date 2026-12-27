@@ -179,7 +179,7 @@ export class Display {
           s[S.CLEAN] +
           ' of ' +
           s[S.TOTAL] +
-          ' panels shine.</p>' +
+          ' panels polished.</p>' +
           stack(
             main('resume', 'Resume') +
               btn('retry', svg('spin') + 'Retry section') +
