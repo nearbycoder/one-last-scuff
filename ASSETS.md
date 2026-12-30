@@ -46,4 +46,4 @@ The site serves these fonts locally. The original Latin WOFF2 files and notices 
 
 The WebAssembly binary is compiled with [Blood](https://blood-lang.org/) 0.0.24. See its [MIT notice](site/licenses/blood.txt), copyright (c) 2026 Anomaly.
 
-Build and test tools including Node.js, Playwright, axe-core, Prettier, sharp, libwebp, LLVM and FFmpeg remain external development dependencies. The public site requires no third-party JavaScript, runtime service or hosted font.
+Build and test tools including Node.js, Playwright, axe-core, Prettier, sharp, libwebp, LLVM and FFmpeg remain external development dependencies. The public site requires no third-party JavaScript, runtime service or hosted font. It counts visitors, page views and play clicks anonymously.

@@ -46,7 +46,7 @@ The complete static release, including the compiled engine, is in [site/](site/)
 python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
-Visit [the site](http://127.0.0.1:8080/) or [the player](http://127.0.0.1:8080/play/). There is no runtime package manager, account, external font service or analytics dependency. A static host can mount this directory under a subpath. Serve `.wasm` as `application/wasm`, `.vtt` as `text/vtt` and support byte ranges for the MP4.
+Visit [the site](http://127.0.0.1:8080/) or [the player](http://127.0.0.1:8080/play/). There is no runtime package manager, account or external font service. The website counts visitors, page views and play clicks anonymously. A static host can mount this directory under a subpath. Serve `.wasm` as `application/wasm`, `.vtt` as `text/vtt` and support byte ranges for the MP4.
 
 For a cross-origin arcade, embed the player directly. Let the game receive focus and a user gesture for sound. A restrictive sandbox can prevent storage or the optional PNG download.
 
