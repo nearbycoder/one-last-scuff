@@ -3,4 +3,5 @@ Package {
     ffi: Ffi {
         symbols: ["scuff_*"]
     }
+    toolchain: "0.0.28"
 }

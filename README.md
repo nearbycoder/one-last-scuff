@@ -64,7 +64,7 @@ For a cross-origin arcade, embed the player directly. Let the game receive focus
 [game/scuff.blood](game/scuff.blood) owns the four layouts, grip and torque, pad spin-down, contact resolution, shoes, surface damage and repairs, story thresholds, mat checks and progression. It advances in fixed 1/60-second steps. The browser passes a three-bit input mask through [simulation.js](site/play/simulation.js). The exported `scuff_start`, `scuff_tick` and `scuff_next` functions work on the same 316-number slice. The WebAssembly module imports no host functions.
 
 1. Install Node.js 22.14 or newer. Use `npm ci` for the pinned development tools.
-2. Unpack [Blood 0.0.24](https://github.com/anomalyco/blood/releases/tag/v0.0.24) for your platform with its standard library. Point `BLOOD` at the executable. The script looks for `~/.blood/toolchains/v0.0.24/blood` and then checks the version on PATH.
+2. Unpack [Blood 0.0.28](https://github.com/anomalyco/blood/releases/tag/v0.0.28) for your platform with its standard library. Point `BLOOD` at the executable. The script looks for `~/.blood/toolchains/v0.0.28/blood` and then checks the version on PATH.
 3. Make Clang and `wasm-ld` available. The release build used LLVM and LLD 22 on macOS arm64. The script recognizes the Apple Silicon Homebrew paths. Elsewhere, set `BLOOD_CC` and `BLOOD_WASM_LD` to the corresponding executables.
 
 ```sh
@@ -75,7 +75,7 @@ npm run build
 npm test
 ```
 
-[scripts/blood.sh](scripts/blood.sh) isolates the compiler database in `$XDG_CACHE_HOME/one-last-scuff/blood-0.0.24`, falling back to `~/.cache` as the cache root. Set `SCUFF_DB` to use a different directory outside the checkout. The build generates [layout.js](site/play/layout.js) from [layout.blood](game/layout.blood), then compiles the `scuff` package for `wasm32-unknown-unknown` as a standalone cdylib at optimization level 3. Both outputs are checked in. A fresh release build should leave them unchanged.
+[scripts/blood.sh](scripts/blood.sh) isolates the compiler database in `$XDG_CACHE_HOME/one-last-scuff/blood-0.0.28`, falling back to `~/.cache` as the cache root. Set `SCUFF_DB` to use a different directory outside the checkout. The build generates [layout.js](site/play/layout.js) from [layout.blood](game/layout.blood), then compiles the `scuff` package for `wasm32-unknown-unknown` as a standalone cdylib at optimization level 3. Both outputs are checked in. A fresh release build should leave them unchanged.
 
 ## Test and reproduce
 
